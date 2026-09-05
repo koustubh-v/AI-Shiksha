@@ -56,12 +56,26 @@ npm run dev
 ```
 The application will launch at `http://localhost:8081`.
 
+## Running Tests
+
+Run unit tests independently in each workspace:
+
+```bash
+# Backend unit tests (Jest)
+cd Backend && npm test
+
+# Frontend unit tests (Vitest)
+cd Frontend && npm test
+```
+
 ## Documentation Reference
 
 For detailed installation instructions, architecture decisions, and configuration guides, please consult the dedicated documentation files:
 
 - **[Backend Documentation](./Backend/README.md)**
 - **[Frontend Documentation](./Frontend/README.md)**
+- **[Architecture Overview](./docs/ARCHITECTURE.md)**
+- **[Contributing Guidelines](./CONTRIBUTING.md)**
 - **[AI Guidelines](./AI_GUIDELINES.md)** (Critical reading for contributors using AI assistants)
 
 ## Key Features

@@ -20,7 +20,7 @@ export class RolesGuard implements CanActivate {
     if (user?.role === Role.SUPER_ADMIN) {
       return true;
     }
-    return requiredRoles.some((role) => user.role === role);
+    return requiredRoles.some((role) => user?.role === role);
   }
 }
 

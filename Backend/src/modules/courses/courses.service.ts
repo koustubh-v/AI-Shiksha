@@ -1,5 +1,6 @@
 import {
   Injectable,
+  Logger,
   NotFoundException,
   BadRequestException,
   ForbiddenException,
@@ -10,6 +11,8 @@ import { UpdateCourseDto } from './dto/update-course.dto';
 
 @Injectable()
 export class CoursesService {
+  private readonly logger = new Logger(CoursesService.name);
+
   constructor(private prisma: PrismaService) { }
 
   async create(instructorUserId: string, createCourseDto: CreateCourseDto, franchiseId?: string | null) {
@@ -346,7 +349,7 @@ export class CoursesService {
     userRole?: string,
     franchiseId?: string | null
   ) {
-    console.log(`[CoursesService.update] ID: ${id}, DTO:`, JSON.stringify(updateCourseDto, null, 2));
+    this.logger.debug(`Updating course ${id}`);
 
     const whereClause: any = { id };
     if (franchiseId) {

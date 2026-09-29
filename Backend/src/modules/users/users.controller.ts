@@ -11,6 +11,7 @@ import {
   BadRequestException,
   NotFoundException,
   Patch,
+  Logger,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { AuthGuard } from '@nestjs/passport';
@@ -25,13 +26,15 @@ import { UpdateProfileDto, ChangePasswordDto } from './dto/update-profile.dto';
 @Controller('users')
 @UseGuards(AuthGuard('jwt'), RolesGuard)
 export class UsersController {
+  private readonly logger = new Logger(UsersController.name);
+
   constructor(private readonly usersService: UsersService) { }
 
   @Post('profile')
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Update user profile' })
   updateProfile(@Request() req, @Body() updateProfileDto: UpdateProfileDto) {
-    console.log("UPDATE_PROFILE_REQUEST", { body: updateProfileDto });
+    this.logger.debug(`Updating profile for user ${req.user.userId}`);
     return this.usersService.updateProfile(req.user.userId, updateProfileDto);
   }
 

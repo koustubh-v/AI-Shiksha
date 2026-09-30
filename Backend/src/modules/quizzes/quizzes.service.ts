@@ -322,9 +322,6 @@ export class QuizzesService {
       passed = score >= quiz.passing_score;
     }
 
-    // Debug Log (remove in prod)
-    // console.log(`Grading Quiz ${quizId} for User ${studentId}. Set: ${currentSet}. Questions: ${questions.length}. Score: ${score}`);
-
     const submission = await this.prisma.quizSubmission.create({
       data: {
         quiz_id: quizId,

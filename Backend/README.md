@@ -97,9 +97,16 @@ Backend/
 - `npm run build`: Compiles the application into the `dist/` folder via the Nest CLI.
 - `npm run start:prod`: Runs the optimized production build (`node dist/main`).
 - `npm run test`: Executes the Jest unit test suite.
+- `npm run test:cov`: Runs unit tests and outputs coverage under `coverage/`.
 - `npm run test:e2e`: Executes integration tests located in the `test/` directory.
 - `npm run format`: Executes Prettier to format source files.
 - `npm run lint`: Executes ESLint for code analysis.
+
+## Testing Conventions
+
+- Co-locate unit tests alongside their source files as `*.spec.ts`.
+- Mock `PrismaService` and external integrations (mail, payment SDKs, HTTP) via NestJS `Test.createTestingModule`.
+- Verify both happy paths and authorization/franchise-isolation edge cases.
 
 ## API Documentation
 

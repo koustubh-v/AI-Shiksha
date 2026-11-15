@@ -22,9 +22,6 @@ export function LessonPreviewModal({
 
     if (!open) return null;
 
-    // Debugging
-    console.log('Preview Content:', content);
-
     // Content Detection Logic:
     // We check for the presence of specific fields (video_url, text_content, file_url) regardless of the 'content_type' enum.
     // This ensures that mixed content (e.g. Type=TEXT but having a video added later) is displayed correctly.

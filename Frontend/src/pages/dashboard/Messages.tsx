@@ -107,7 +107,6 @@ export default function Messages() {
 
   const handleSendMessage = () => {
     if (newMessage.trim()) {
-      console.log("Sending:", newMessage);
       setNewMessage("");
     }
   };

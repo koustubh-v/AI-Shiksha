@@ -90,6 +90,10 @@ The `package.json` file contains several commands for development lifecycle mana
 - `npm run test`: Runs the Vitest test suite.
 - `npm run test:watch`: Runs tests in watch mode for active development.
 
+## Testing Conventions
+
+Unit tests live alongside their source modules (`*.test.ts` / `*.test.tsx`) and cover utilities, API service wrappers, hooks, and shared UI components. See [Frontend Guide](../docs/FRONTEND_GUIDE.md) for mocking patterns.
+
 ## Contributing Standards
 
 Before committing code, ensure all local linters and TypeScript builds pass without errors. Do not commit unused code, console logs, or mock data to production branches. Refer to the global `AI_GUIDELINES.md` for specific architectural patterns and AI assistance rules.

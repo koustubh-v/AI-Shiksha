@@ -6,6 +6,10 @@ import * as crypto from 'crypto';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { MailService } from '../mail/mail.service';
 
+/**
+ * Handles credential validation, JWT issuance, franchise-scoped login checks,
+ * user registration, and password reset token workflows.
+ */
 @Injectable()
 export class AuthService {
   constructor(

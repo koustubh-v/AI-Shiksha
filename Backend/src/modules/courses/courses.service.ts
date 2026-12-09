@@ -9,6 +9,10 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
 
+/**
+ * Provides course authoring, catalog listing, approval workflows, and
+ * franchise-scoped updates across modern sections and legacy modules.
+ */
 @Injectable()
 export class CoursesService {
   private readonly logger = new Logger(CoursesService.name);

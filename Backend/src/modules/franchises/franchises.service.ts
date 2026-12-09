@@ -11,6 +11,10 @@ import { UpdateFranchiseDto } from './dto/update-franchise.dto';
 import * as bcrypt from 'bcrypt';
 import * as dns from 'dns/promises';
 
+/**
+ * Manages multi-tenant franchise records, branding resolution by hostname,
+ * domain verification for Caddy, and franchise-level aggregate metrics.
+ */
 @Injectable()
 export class FranchisesService {
     constructor(private prisma: PrismaService) { }

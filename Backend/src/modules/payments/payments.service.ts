@@ -4,6 +4,10 @@ import { ConfigService } from '@nestjs/config';
 import Stripe from 'stripe';
 import { MailService } from '../mail/mail.service';
 
+/**
+ * Integrates Stripe checkout session creation and webhook handling to record
+ * payments and provision student course enrollments.
+ */
 @Injectable()
 export class PaymentsService {
   private stripe: Stripe;

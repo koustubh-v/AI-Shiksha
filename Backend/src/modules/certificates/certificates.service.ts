@@ -3,6 +3,10 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { PdfGeneratorService } from './pdf-generator.service';
 import { Response } from 'express';
 
+/**
+ * Serves student certificate records, public credential verification, and
+ * downloadable PDF certificates delegated to PdfGeneratorService.
+ */
 @Injectable()
 export class CertificatesService {
     constructor(

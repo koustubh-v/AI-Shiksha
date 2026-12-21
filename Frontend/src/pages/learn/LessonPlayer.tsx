@@ -541,7 +541,7 @@ export default function LessonPlayer() {
           {/* Mobile Sidebar Trigger */}
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
+              <Button variant="ghost" size="icon" className="xl:hidden">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -614,10 +614,10 @@ export default function LessonPlayer() {
       </header>
 
       {/* Main Layout */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1fr,400px] overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr),400px] overflow-hidden">
 
         {/* Left Column - Video & Content */}
-        <div className="h-full max-h-screen overflow-y-auto scrollbar-thin">
+        <div className="h-full min-w-0 max-h-screen overflow-y-auto overflow-x-hidden scrollbar-thin">
           <div className="p-4 md:p-6 lg:p-8 pb-24 max-w-5xl mx-auto space-y-6 md:space-y-8">
             {/* Lesson Title & Info - Hide for Quiz/Assignment (MOVED TO TOP) */}
             {currentItem.type !== "QUIZ" && currentItem.type !== "ASSIGNMENT" && (
@@ -838,7 +838,7 @@ export default function LessonPlayer() {
         </div>
 
         {/* Right Sidebar - Desktop Only (Hidden on Mobile) */}
-        <div className="hidden lg:flex border-l bg-white flex-col h-[calc(100vh-64px)] overflow-hidden sticky top-16">
+        <div className="hidden xl:flex border-l bg-white flex-col h-[calc(100vh-64px)] overflow-hidden sticky top-16">
           <SidebarContent {...sidebarProps} />
         </div>
       </div >

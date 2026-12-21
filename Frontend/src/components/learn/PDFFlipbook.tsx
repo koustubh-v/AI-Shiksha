@@ -93,8 +93,12 @@ export default function PDFFlipbook({ pdfUrl, onReachEnd }: PDFFlipbookProps) {
     const shouldRender = (index: number) =>
         Math.abs(index - currentPage) <= RENDER_WINDOW;
 
+    const pageWidth = 400 * scale;
+    const pageHeight = 570 * scale;
+    const spreadWidth = (isMobile ? 400 : 800) * scale;
+
     return (
-        <div className="w-full flex flex-col items-center gap-4 bg-slate-100 p-8 rounded-xl shadow-inner min-h-[600px] justify-center relative">
+        <div className="w-full min-w-0 flex flex-col items-center gap-4 bg-slate-100 p-4 md:p-8 rounded-xl shadow-inner relative">
 
             <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-white/90 p-2 rounded-lg shadow-sm backdrop-blur-sm">
                 <Button variant="ghost" size="icon" onClick={() => setScale(s => Math.max(0.5, s - 0.1))} title="Zoom Out">
@@ -121,67 +125,56 @@ export default function PDFFlipbook({ pdfUrl, onReachEnd }: PDFFlipbookProps) {
                         Unable to load PDF. Please check the URL or try downloading it.
                     </div>
                 }
-                className="flex justify-center"
+                className="block w-full"
             >
                 {numPages > 0 && (
                 <div 
                     ref={containerRef}
-                    className={`w-full max-w-[100vw] overflow-auto flex justify-center py-4 hide-scrollbar ${scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                    className={`w-full h-[620px] max-h-[70vh] min-w-0 overflow-auto py-4 ${scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                     onMouseDown={handleMouseDown}
                     onMouseLeave={handleMouseLeave}
                     onMouseUp={handleMouseUp}
                     onMouseMove={handleMouseMove}
                 >
-                    {/* Spacer div to reserve space for scaled content */}
                     <div style={{ 
-                        width: (isMobile ? 400 : 800) * scale, 
-                        height: 570 * scale,
+                        width: spreadWidth,
+                        height: pageHeight,
                         flexShrink: 0,
-                        transition: 'width 0.2s, height 0.2s',
-                        display: 'flex',
-                        justifyContent: 'center'
+                        margin: '0 auto'
                     }}>
-                        {/* Scaled content container */}
-                        <div style={{
-                            transform: `scale(${scale})`,
-                            transformOrigin: 'top center',
-                            width: isMobile ? 400 : 800,
-                            height: 570,
-                            transition: 'transform 0.2s'
-                        }}>
-                            <HTMLFlipBook
-                                width={400}
-                                height={570}
-                                size="fixed"
-                                minWidth={300}
-                                maxWidth={1000}
-                                minHeight={400}
-                                maxHeight={1414}
-                                maxShadowOpacity={0.5}
-                                showCover={true}
-                                mobileScrollSupport={true}
-                                className="shadow-2xl"
-                                style={{ margin: '0 auto' }}
-                                startPage={0}
-                                drawShadow={true}
-                                flippingTime={1000}
-                                usePortrait={isMobile}
-                                startZIndex={0}
-                                autoSize={true}
-                                clickEventForward={true}
-                                useMouseEvents={scale === 1}
-                                swipeDistance={30}
-                                showPageCorners={true}
-                                disableFlipByClick={false}
-                                onFlip={onFlip}
-                            >
+                        <HTMLFlipBook
+                            width={pageWidth}
+                            height={pageHeight}
+                            size="fixed"
+                            minWidth={200}
+                            maxWidth={2000}
+                            minHeight={285}
+                            maxHeight={1414}
+                            maxShadowOpacity={0.5}
+                            showCover={true}
+                            mobileScrollSupport={true}
+                            className="shadow-2xl"
+                            style={{ margin: '0 auto' }}
+                            startPage={0}
+                            drawShadow={true}
+                            flippingTime={1000}
+                            usePortrait={isMobile}
+                            startZIndex={0}
+                            autoSize={true}
+                            clickEventForward={true}
+                            useMouseEvents={scale === 1}
+                            swipeDistance={30}
+                            showPageCorners={true}
+                            disableFlipByClick={false}
+                            onFlip={onFlip}
+                        >
                                 {Array.from(new Array(numPages), (_, index) => (
                                     <div key={`page_${index + 1}`} className="bg-white shadow-sm border border-gray-100 overflow-hidden">
                                         <div className="h-full w-full relative">
                                             {shouldRender(index) ? (
                                                 <Page
                                                     pageNumber={index + 1}
-                                                    width={400}
+                                                    width={pageWidth}
                                                     devicePixelRatio={typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio) : 1}
                                                     renderAnnotationLayer={true}
                                                     renderTextLayer={true}
@@ -190,7 +183,7 @@ export default function PDFFlipbook({ pdfUrl, onReachEnd }: PDFFlipbookProps) {
                                             ) : (
                                                 <div
                                                     className="bg-white"
-                                                    style={{ width: 400, height: 570 }}
+                                                    style={{ width: pageWidth, height: pageHeight }}
                                                 />
                                             )}
                                             <div className="absolute bottom-2 w-full text-center text-[10px] text-gray-400 pointer-events-none">
@@ -199,8 +192,7 @@ export default function PDFFlipbook({ pdfUrl, onReachEnd }: PDFFlipbookProps) {
                                         </div>
                                     </div>
                                 ))}
-                            </HTMLFlipBook>
-                        </div>
+                        </HTMLFlipBook>
                     </div>
                 </div>
                 )}
